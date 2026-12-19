@@ -234,3 +234,17 @@ class GeneratorTests(unittest.TestCase):
         )
         workflows = role / ".github/workflows"
         self.assertEqual({file.name for file in workflows.iterdir()}, {"requirements2png.yml"})
+
+    def test_release_drafter_template_skips_bot_branch_pushes(self):
+        # On bot branch pushes Release Drafter retargets the real draft release
+        # at the bot branch; pull_request runs still cover the autolabeler.
+        import jinja2
+
+        environment = jinja2.Environment()
+        environment.filters["comment"] = lambda text: "# " + text
+        source = (ROOT / "templates/release_drafter.yml.j2").read_text()
+        workflow = yaml.safe_load(environment.from_string(source).render(ansible_managed="Ansible managed"))
+        # PyYAML reads the bare "on" key as True.
+        branches = workflow[True]["push"]["branches"]
+        self.assertFalse([branch for branch in branches if branch.startswith(("dependabot/", "renovate/"))])
+        self.assertIn("main", branches)
