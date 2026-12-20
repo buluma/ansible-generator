@@ -6,10 +6,11 @@ name: Release Drafter
 on:
   push:
     # branches to consider in the event; optional, defaults to default
+    # Leave out bot branches (dependabot/**, renovate/**): pushes there make
+    # Release Drafter retarget the real draft release at the bot branch.
     branches:
       - master
       - main
-      - dependabot/**
       - testing
     paths-ignore:
       - '**/README.md'
