@@ -2,7 +2,7 @@
 
 A few roles to let CI try rendering files in different situations.
 
-Install `ansible-core==2.22.0` (Python 3.13 or newer), `yamllint==1.35.1`, and `requests==2.32.5`, then run `python -m unittest discover -s tests -v` from the repository root. The tests render into temporary directories, lint generated YAML, and check workflow content and repeat runs.
+Install `ansible-core==2.22.0` (Python 3.13 or newer), `yamllint==1.35.1`, `requests==2.32.5`, and `cryptography==50.0.2` (cryptography 51 prints a DSA deprecation warning that fails the empty-stderr checks), then run `python -m unittest discover -s tests -v` from the repository root. The tests render into temporary directories, lint generated YAML, and check workflow content and repeat runs.
 
 ## Roles
 
